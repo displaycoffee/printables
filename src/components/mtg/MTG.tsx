@@ -2,10 +2,11 @@
 import './styles/mtg.scss';
 
 /* Scripts */
-import type { LabelsProps, LabelsRowProps, TopLoadersProps, TopLoadersRowProps } from './scripts/mtg-types';
+import type { LabelsProps, TopLoadersProps, TopLoadersRowProps } from './scripts/mtg-types';
 import { useAppContext } from '@/context/scripts/context-hooks';
 import { dividerLabels } from './scripts/divider-labels';
 import { drawerLabels } from './scripts/drawer-labels';
+import { tokenLabels } from './scripts/tokens';
 import { topLoaders } from './scripts/top-loaders';
 
 /* Components */
@@ -40,28 +41,52 @@ export const DrawerLabels = () => {
 
 export const LabelsWrapper = (props: LabelsProps) => {
 	const { values } = props;
+	const { utils } = useAppContext();
 
 	return (
 		<div className="mtg-labels row row-auto row-wrap row-justify-content-center">
 			{values.map((value, index) => (
-				<LabelsRow index={index} value={value} key={`${value.title}-${index}`} />
+				<div className={`mtg-label mtg-label-${utils.handleize(value.title)}-${index} column`} key={`${value.title}-${index}`}>
+					<div className="mtg-label-content row row-auto row-nowrap row-justify-content-center row-align-items-center">
+						<h6 className="mtg-label-title">{value.title}</h6>
+						{value.subTitle ? <span className="mtg-label-subtitle">{value.subTitle}</span> : null}
+					</div>
+				</div>
 			))}
 		</div>
 	);
 };
 
-export const LabelsRow = (props: LabelsRowProps) => {
-	const { index, value } = props;
+export const Tokens = () => {
 	const { utils } = useAppContext();
+	const tokens = utils.chunk(tokenLabels, 66);
 
-	return (
-		<div className={`mtg-label mtg-label-${utils.handleize(value.title)}-${index} column`}>
-			<div className="mtg-label-content row row-auto row-nowrap row-justify-content-center row-align-items-center">
-				<h6 className="mtg-label-title">{value.title}</h6>
-				{value.subTitle ? <span className="mtg-label-subtitle">{value.subTitle}</span> : null}
-			</div>
-		</div>
-	);
+	return tokens.map((token, index) => {
+		return (
+			<Page key={index}>
+				<div className="mtg-tokens row row-auto row-wrap row-justify-content-center">
+					{token.map((value, tokenIndex) => {
+						// Set up two columns if value.right is present
+						const columns = value.right ? [value.left, value.right] : [value.left];
+
+						return (
+							<div
+								className={`mtg-token mtg-token-${utils.handleize(value.left.title)}-${tokenIndex} column`}
+								key={`${value.left.title}-${tokenIndex}`}
+							>
+								{columns.map((column, columnIndex) => (
+									<div className="mtg-token-column" key={columnIndex}>
+										<h6 className="mtg-token-title">{column.title}</h6>
+										{column.subTitle ? <span className="mtg-token-subtitle">{column.subTitle}</span> : null}
+									</div>
+								))}
+							</div>
+						);
+					})}
+				</div>
+			</Page>
+		);
+	});
 };
 
 export const TopLoaders = () => {

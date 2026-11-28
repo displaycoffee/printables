@@ -9,5 +9,4 @@ export const miscellaneous: string[] = [
 	`Emblem`,
 	`Hero's Path`,
 	`Unfinity`,
-	`Wastes`,
 ];

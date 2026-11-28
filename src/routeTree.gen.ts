@@ -19,6 +19,7 @@ const MtgDividerLabelsIndexLazyRouteImport = createFileRoute(
 const MtgDrawerLabelsIndexLazyRouteImport = createFileRoute(
   '/mtg-drawer-labels/',
 )()
+const MtgTokensIndexLazyRouteImport = createFileRoute('/mtg-tokens/')()
 const MtgTopLoadersIndexLazyRouteImport = createFileRoute('/mtg-top-loaders/')()
 
 const IndexLazyRoute = IndexLazyRouteImport.update({
@@ -42,6 +43,13 @@ const MtgDrawerLabelsIndexLazyRoute =
   } as any).lazy(() =>
     import('./routes/mtg-drawer-labels/index.lazy').then((d) => d.Route),
   )
+const MtgTokensIndexLazyRoute = MtgTokensIndexLazyRouteImport.update({
+  id: '/mtg-tokens/',
+  path: '/mtg-tokens/',
+  getParentRoute: () => rootRouteImport,
+} as any).lazy(() =>
+  import('./routes/mtg-tokens/index.lazy').then((d) => d.Route),
+)
 const MtgTopLoadersIndexLazyRoute = MtgTopLoadersIndexLazyRouteImport.update({
   id: '/mtg-top-loaders/',
   path: '/mtg-top-loaders/',
@@ -54,12 +62,14 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexLazyRoute
   '/mtg-divider-labels/': typeof MtgDividerLabelsIndexLazyRoute
   '/mtg-drawer-labels/': typeof MtgDrawerLabelsIndexLazyRoute
+  '/mtg-tokens/': typeof MtgTokensIndexLazyRoute
   '/mtg-top-loaders/': typeof MtgTopLoadersIndexLazyRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexLazyRoute
   '/mtg-divider-labels': typeof MtgDividerLabelsIndexLazyRoute
   '/mtg-drawer-labels': typeof MtgDrawerLabelsIndexLazyRoute
+  '/mtg-tokens': typeof MtgTokensIndexLazyRoute
   '/mtg-top-loaders': typeof MtgTopLoadersIndexLazyRoute
 }
 export interface FileRoutesById {
@@ -67,19 +77,30 @@ export interface FileRoutesById {
   '/': typeof IndexLazyRoute
   '/mtg-divider-labels/': typeof MtgDividerLabelsIndexLazyRoute
   '/mtg-drawer-labels/': typeof MtgDrawerLabelsIndexLazyRoute
+  '/mtg-tokens/': typeof MtgTokensIndexLazyRoute
   '/mtg-top-loaders/': typeof MtgTopLoadersIndexLazyRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/mtg-divider-labels/' | '/mtg-drawer-labels/' | '/mtg-top-loaders/'
+    | '/'
+    | '/mtg-divider-labels/'
+    | '/mtg-drawer-labels/'
+    | '/mtg-tokens/'
+    | '/mtg-top-loaders/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/mtg-divider-labels' | '/mtg-drawer-labels' | '/mtg-top-loaders'
+  to:
+    | '/'
+    | '/mtg-divider-labels'
+    | '/mtg-drawer-labels'
+    | '/mtg-tokens'
+    | '/mtg-top-loaders'
   id:
     | '__root__'
     | '/'
     | '/mtg-divider-labels/'
     | '/mtg-drawer-labels/'
+    | '/mtg-tokens/'
     | '/mtg-top-loaders/'
   fileRoutesById: FileRoutesById
 }
@@ -87,6 +108,7 @@ export interface RootRouteChildren {
   IndexLazyRoute: typeof IndexLazyRoute
   MtgDividerLabelsIndexLazyRoute: typeof MtgDividerLabelsIndexLazyRoute
   MtgDrawerLabelsIndexLazyRoute: typeof MtgDrawerLabelsIndexLazyRoute
+  MtgTokensIndexLazyRoute: typeof MtgTokensIndexLazyRoute
   MtgTopLoadersIndexLazyRoute: typeof MtgTopLoadersIndexLazyRoute
 }
 
@@ -113,6 +135,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MtgDrawerLabelsIndexLazyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/mtg-tokens/': {
+      id: '/mtg-tokens/'
+      path: '/mtg-tokens'
+      fullPath: '/mtg-tokens/'
+      preLoaderRoute: typeof MtgTokensIndexLazyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/mtg-top-loaders/': {
       id: '/mtg-top-loaders/'
       path: '/mtg-top-loaders'
@@ -127,6 +156,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexLazyRoute: IndexLazyRoute,
   MtgDividerLabelsIndexLazyRoute: MtgDividerLabelsIndexLazyRoute,
   MtgDrawerLabelsIndexLazyRoute: MtgDrawerLabelsIndexLazyRoute,
+  MtgTokensIndexLazyRoute: MtgTokensIndexLazyRoute,
   MtgTopLoadersIndexLazyRoute: MtgTopLoadersIndexLazyRoute,
 }
 export const routeTree = rootRouteImport

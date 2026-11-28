@@ -13,9 +13,9 @@ type Labels = {
 	values: Label[];
 };
 
-type LabelsRow = {
-	index: number;
-	value: Label;
+type Token = {
+	left: Label;
+	right?: Label;
 };
 
 type TopLoader = {
@@ -45,14 +45,14 @@ export type LabelType = Label;
 
 export type LabelConfigType = LabelConfig;
 
+export type TokenType = Token;
+
 export type TopLoaderType = TopLoader;
 
 export type TopLoaderConfigType = TopLoaderConfig;
 
 /* Export prop types */
 export type LabelsProps = Labels;
-
-export type LabelsRowProps = LabelsRow;
 
 export type TopLoadersProps = TopLoaders;
 

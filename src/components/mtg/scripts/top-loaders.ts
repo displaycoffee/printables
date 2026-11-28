@@ -51,7 +51,7 @@ const config: { [key: string]: TopLoaderConfigType } = {
 		subTitle: `(Basic)`,
 	},
 	tokens: {
-		files: [`01`, `02`],
+		files: [`01`, `02`, `03`],
 		path: `${path}tokens-`,
 		title: `Tokens`,
 	},

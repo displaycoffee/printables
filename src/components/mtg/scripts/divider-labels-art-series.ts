@@ -6,7 +6,10 @@ export const artSeries: string[] = [
 	`Final Fantasy`,
 	`Marvel Super Heroes`,
 	`Murders at Karlov Manor`,
+	`Reality Fracture`,
 	`Secrets of Strixhaven`,
+	`Star Trek`,
 	`Tarkir: Dragonstorm`,
 	`The Hobbit`,
+	`The Lord of the Rings: Tales of Middle-earth`,
 ];

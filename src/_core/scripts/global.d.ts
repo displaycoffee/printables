@@ -38,7 +38,7 @@ type Theme = {
 };
 
 type Utils = UtilsSharedType & {
-	chunk: <T extends string | ObjectPrimitiveType>(array: T[], chunkSize: number) => T[][];
+	chunk: <T>(array: T[], chunkSize: number) => T[][];
 };
 
 type UtilsBrowser = UtilsSharedBrowserType;

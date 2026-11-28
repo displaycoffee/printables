@@ -6,6 +6,7 @@ import { island } from './divider-labels-island';
 import { swamp } from './divider-labels-swamp';
 import { mountain } from './divider-labels-mountain';
 import { forest } from './divider-labels-forest';
+import { wastes } from './divider-labels-wastes';
 import { artSeries } from './divider-labels-art-series';
 import { miscellaneous } from './divider-labels-miscellaneous';
 
@@ -54,6 +55,10 @@ const config: { [key: string]: LabelConfigType } = {
 		title: `Forest`,
 		values: forest,
 	},
+	landWastes: {
+		title: `Wastes`,
+		values: wastes,
+	},
 	artSeries: {
 		title: `Art Series`,
 		values: artSeries,
@@ -90,5 +95,6 @@ addLabels(config.landBlue);
 addLabels(config.landBlack);
 addLabels(config.landRed);
 addLabels(config.landGreen);
+addLabels(config.landWastes);
 addLabels(config.artSeries);
 addLabels(config.miscellaneous);

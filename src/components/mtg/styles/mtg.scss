@@ -43,6 +43,24 @@
 		}
 	}
 
+// //// TOKENS
+// //// --------------------------------------------------------------------------
+
+// 	// Style block
+
+// 	.mtg-labels-tokens {
+// 		.mtg-label {
+// 			.mtg-label-content {
+// 				@include mixins.flex-wrap(wrap);
+// 				@include mixins.gap(0);
+// 				.mtg-label-title, .mtg-label-subtitle {
+// 					@include mixins.flex(1 1 100%);
+// 					text-align: center;
+// 				}
+// 			}
+// 		}
+// 	}	
+
 //// TOP LOADERS
 //// --------------------------------------------------------------------------
 

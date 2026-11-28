@@ -4,7 +4,7 @@ import { utils as utilsShared, utilsBrowser as utilsBrowserShared } from '@displ
 /* Utils from @displaycoffee/scripts, plus any custom scripts for this project */
 export const utils: UtilsType = {
 	...utilsShared,
-	chunk: <T extends string | ObjectPrimitiveType>(array: T[], chunkSize: number) => {
+	chunk: <T>(array: T[], chunkSize: number) => {
 		const chunks: T[][] = [];
 
 		// Create chunks of arrays
