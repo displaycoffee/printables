@@ -1,5 +1,6 @@
 /* Type definitions */
 type Label = {
+	color?: string;
 	subTitle?: string;
 	title: string;
 };

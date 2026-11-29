@@ -9,6 +9,7 @@ import { drawerMulticolor } from './drawer-labels-multicolor';
 import { drawerColorless } from './drawer-labels-colorless';
 import { drawerNonBasicLand } from './drawer-labels-non-basic-land';
 import { drawerBasicLand } from './drawer-labels-basic-land';
+import { drawerTokens } from './drawer-labels-tokens';
 
 const config: { [key: string]: LabelConfigType } = {
 	white: {
@@ -38,6 +39,9 @@ const config: { [key: string]: LabelConfigType } = {
 	basicLand: {
 		values: drawerBasicLand,
 	},
+	tokens: {
+		values: drawerTokens,
+	},
 };
 
 /* Function to push drawer loader values */
@@ -63,3 +67,4 @@ addLabels(config.multicolor);
 addLabels(config.colorless);
 addLabels(config.nonBasicLand);
 addLabels(config.basicLand);
+addLabels(config.tokens);

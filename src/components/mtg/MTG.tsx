@@ -1,6 +1,9 @@
 /* Styles */
 import './styles/mtg.scss';
 
+/* Packages */
+import { Fragment } from 'react';
+
 /* Scripts */
 import type { LabelsProps, TopLoadersProps, TopLoadersRowProps } from './scripts/mtg-types';
 import { useAppContext } from '@/context/scripts/context-hooks';
@@ -74,12 +77,22 @@ export const Tokens = () => {
 								className={`mtg-token mtg-token-${utils.handleize(value.left.title)}-${tokenIndex} column`}
 								key={`${value.left.title}-${tokenIndex}`}
 							>
-								{columns.map((column, columnIndex) => (
-									<div className="mtg-token-column" key={columnIndex}>
-										<h6 className="mtg-token-title">{column.title}</h6>
-										{column.subTitle ? <span className="mtg-token-subtitle">{column.subTitle}</span> : null}
-									</div>
-								))}
+								<div className="mtg-token-row row row-auto row-nowrap row-justify-content-center">
+									{columns.map((column, columnIndex) => (
+										<Fragment key={columnIndex}>
+											<div className={`mtg-token-column mtg-token-column-${columnIndex == 0 ? 'left' : 'right'}`}>
+												<h6 className="mtg-token-title">
+													{column.title}
+													{column.color ? <span className="mtg-token-color"> ({column.color})</span> : null}
+												</h6>
+												{column.subTitle ? <span className="mtg-token-subtitle">{column.subTitle}</span> : null}
+											</div>
+											{value.right && columnIndex == 0 ? (
+												<div className="mtg-token-column mtg-token-column-separator"></div>
+											) : null}
+										</Fragment>
+									))}
+								</div>
 							</div>
 						);
 					})}
