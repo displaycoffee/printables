@@ -2,12 +2,12 @@
 import { createLazyFileRoute } from '@tanstack/react-router';
 
 /* Components */
-import { DrawerLabels } from '@/components/mtg/MTG';
+import { Dividers } from '@/components/mtg/MTG';
 
-export const Route = createLazyFileRoute('/mtg-drawer-labels/')({
+export const Route = createLazyFileRoute('/mtg-dividers/')({
 	component: RouteComponent,
 });
 
 function RouteComponent() {
-	return <DrawerLabels />;
+	return <Dividers />;
 }

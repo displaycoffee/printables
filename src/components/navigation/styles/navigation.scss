@@ -9,6 +9,7 @@
 	// Style block
 
 	.navigation {
+		@include mixins.position($type: fixed, $top: theme.$spacing-x4, $left: theme.$spacing-x4);
 		.navigation-list {
 			&.navigation-list-horizontal {
 				@include mixins.flex-layout((align-items: center));

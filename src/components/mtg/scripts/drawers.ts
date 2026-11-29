@@ -1,15 +1,15 @@
 /* Scripts */
 import type { LabelConfigType, LabelType } from './mtg-types';
-import { drawerWhite } from './drawer-labels-white';
-import { drawerBlue } from './drawer-labels-blue';
-import { drawerBlack } from './drawer-labels-black';
-import { drawerRed } from './drawer-labels-red';
-import { drawerGreen } from './drawer-labels-green';
-import { drawerMulticolor } from './drawer-labels-multicolor';
-import { drawerColorless } from './drawer-labels-colorless';
-import { drawerNonBasicLand } from './drawer-labels-non-basic-land';
-import { drawerBasicLand } from './drawer-labels-basic-land';
-import { drawerTokens } from './drawer-labels-tokens';
+import { drawerWhite } from './drawers-white';
+import { drawerBlue } from './drawers-blue';
+import { drawerBlack } from './drawers-black';
+import { drawerRed } from './drawers-red';
+import { drawerGreen } from './drawers-green';
+import { drawerMulticolor } from './drawers-multicolor';
+import { drawerColorless } from './drawers-colorless';
+import { drawerNonBasicLand } from './drawers-non-basic-land';
+import { drawerBasicLand } from './drawers-basic-land';
+import { drawerTokens } from './drawers-tokens';
 
 const config: { [key: string]: LabelConfigType } = {
 	white: {

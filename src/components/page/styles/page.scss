@@ -17,6 +17,9 @@
 		background-color: theme.$color-white;
 		position: relative;
 		page-break-after: always; /* forces new page if you copy-paste this div */
+		&.page-x05 {
+			padding: 0.5in;
+		}
 	}
 
 	/* Screen-only styling for an accurate preview look */

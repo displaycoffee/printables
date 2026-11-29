@@ -8,57 +8,80 @@
 
 	// Configuration
 
-	$labels-spacing: theme.$spacing-x2;
+	$labels-spacing: theme.$spacing-x1;
 
 	// Style block
 
-	.mtg-labels {
+	.mtg-labels .mtg-label {
+		width: 2.4in;
+		padding: $labels-spacing;
+		margin: -1px -1px 0 0;
+		border: 1px solid theme.$color-page-boundary;
+		@include mixins.border-radius(8px 8px 0 0);
+		.mtg-label-title, .mtg-label-subtitle, .mtg-label-color {
+			color: theme.$color-black;
+		}
+		.mtg-label-subtitle, .mtg-label-color {
+			font-size: functions.em(10px, rem);
+		}
+		.mtg-label-title {
+			margin: 0;
+		}
+		.mtg-label-subtitle {
+			@include mixins.line-clamp(2);
+		}
+		.mtg-label-color {
+			font-family: theme.$font-family-body;
+			font-weight: 400;
+			letter-spacing: 0;
+		}
+	}
+
+//// DIVIDERS AND DRAWERS
+//// --------------------------------------------------------------------------
+
+	// Style block
+
+	.mtg-dividers, .mtg-drawers {
 		.mtg-label {
-			width: 2in;
-			padding: calc($labels-spacing / 2) $labels-spacing;
-			margin: -1px -1px 0 0;
-			border: 1px solid theme.$color-page-boundary;
 			&, .mtg-label-content .mtg-label-subtitle {
 				@include mixins.flex-layout((flex-flow: column nowrap, justify-content: center));
 			}
 			.mtg-label-content {
-				@include mixins.gap($labels-spacing);
+				@include mixins.gap(calc($labels-spacing + 2.5px));
 				.mtg-label-title, .mtg-label-subtitle {
-					color: theme.$color-black;
 					min-width: 1px;
 				}
 				.mtg-label-title {
 					@include mixins.flex(0 0 auto);
 					white-space: nowrap;
 					text-align: right;
-					margin: 0;
 				}
 				.mtg-label-subtitle {
 					@include mixins.flex(0 1 auto);
 					text-align: left;
-					font-size: functions.em(10px, rem);
-					@include mixins.line-clamp(2);
 				}
 			}
 		}
+	}
+	.mtg-drawers .mtg-label {
+		width: 2in;
+		@include mixins.border-radius(0);
 	}
 
 //// TOKENS
 //// --------------------------------------------------------------------------
 
-	// Configuration
-
-	$tokens-spacing: theme.$spacing-x1;
-
 	// Style block
 
 	.mtg-tokens {
-		.mtg-token {
+		.mtg-label {
 			@include mixins.flex-layout((flex-flow: column nowrap));
-			width: 2in;
-			padding: $tokens-spacing;
-			margin: -1px -1px 0 0;
-			border: 1px solid theme.$color-page-boundary;
+			&.mtg-token-beast-phyrexian-beast {
+				.mtg-token-row .mtg-token-column-left {
+					max-width: 40%;
+				}
+			}
 			.mtg-token-row {
 				&:has(.mtg-token-column-right) {
 					.mtg-token-column-left {
@@ -69,37 +92,20 @@
 					}
 				}
 				.mtg-token-column {
-					// Note: min-content keeps a column from shrinking past its nowrap title, so the column with the longer subtitle wraps instead
-					@include mixins.flex(0 1 auto);
-					min-width: min-content;
+					@include mixins.flex;
 					text-align: center;
-					.mtg-token-title, .mtg-token-subtitle {
-						color: theme.$color-black;
-					}
-					.mtg-token-title {
-						margin: 0;
+					.mtg-label-title {
 						font-size: functions.em(12px, rem);
-						white-space: nowrap;
-					}
-					.mtg-token-subtitle, .mtg-token-color {
-						font-size: functions.em(10px, rem);
-					}
-					.mtg-token-subtitle {
-						@include mixins.line-clamp(2);
-					}
-					.mtg-token-color {
-						font-family: theme.$font-family-body;
-						font-weight: 400;
-						letter-spacing: 0;
+						@include mixins.line-clamp(1);
 					}
 				}
 				.mtg-token-column-separator {
-					@include mixins.flex(none);
+					@include mixins.flex(0 1 auto);
 					@include mixins.flex-child(align-self, center);
 					width: 1px;
 					background-color: theme.$color-body;
-					height: calc(100% - $tokens-spacing);
-					margin: 0 calc($tokens-spacing + 2.5px);
+					height: calc(100% - $labels-spacing);
+					margin: 0 calc($labels-spacing + 2.5px);
 				}
 			}
 		}

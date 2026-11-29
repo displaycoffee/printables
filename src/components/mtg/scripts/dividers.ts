@@ -1,14 +1,14 @@
 /* Scripts */
 import type { LabelConfigType, LabelType } from './mtg-types';
-import { alphabet } from './divider-labels-alphabet';
-import { plains } from './divider-labels-plains';
-import { island } from './divider-labels-island';
-import { swamp } from './divider-labels-swamp';
-import { mountain } from './divider-labels-mountain';
-import { forest } from './divider-labels-forest';
-import { wastes } from './divider-labels-wastes';
-import { artSeries } from './divider-labels-art-series';
-import { miscellaneous } from './divider-labels-miscellaneous';
+import { alphabet } from './dividers-alphabet';
+import { plains } from './dividers-plains';
+import { island } from './dividers-island';
+import { swamp } from './dividers-swamp';
+import { mountain } from './dividers-mountain';
+import { forest } from './dividers-forest';
+import { wastes } from './dividers-wastes';
+import { artSeries } from './dividers-art-series';
+import { miscellaneous } from './dividers-miscellaneous';
 
 const config: { [key: string]: LabelConfigType } = {
 	abcWhite: {

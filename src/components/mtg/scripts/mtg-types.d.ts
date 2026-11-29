@@ -11,6 +11,8 @@ type LabelConfig = {
 };
 
 type Labels = {
+	className?: string;
+	type?: 'divider' | 'drawer';
 	values: Label[];
 };
 

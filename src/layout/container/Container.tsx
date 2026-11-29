@@ -18,7 +18,7 @@ export const Container = () => {
 
 	return (
 		<ErrorBoundary message={<ContainerError />}>
-			<Navigation data={navigationHeader} label={'Header Navigation'} />
+			<Navigation data={navigationHeader} direction={'vertical'} label={'Header Navigation'} />
 
 			<Outlet />
 		</ErrorBoundary>
