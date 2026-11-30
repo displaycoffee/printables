@@ -27,9 +27,6 @@
 		.mtg-label-title {
 			margin: 0;
 		}
-		.mtg-label-subtitle {
-			@include mixins.line-clamp(2);
-		}
 		.mtg-label-color {
 			font-family: theme.$font-family-body;
 			font-weight: 400;
@@ -77,7 +74,7 @@
 	.mtg-tokens {
 		.mtg-label {
 			@include mixins.flex-layout((flex-flow: column nowrap));
-			&.mtg-token-beast-phyrexian-beast {
+			&.mtg-token-beast-phyrexian-beast, &.mtg-token-copy-human-citizen {
 				.mtg-token-row .mtg-token-column-left {
 					max-width: 40%;
 				}
@@ -100,7 +97,7 @@
 					}
 				}
 				.mtg-token-column-separator {
-					@include mixins.flex(0 1 auto);
+					@include mixins.flex(none);
 					@include mixins.flex-child(align-self, center);
 					width: 1px;
 					background-color: theme.$color-body;

@@ -150,4 +150,76 @@ export const tokenLabels: TokenType[] = [
 	{
 		left: { title: `Brainiac`, color: `R`, subTitle: `1/1` },
 	},
+	{
+		left: definition.cadet,
+		right: { title: `Beast`, color: `G`, subTitle: `4/4, Trample` },
+	},
+	{
+		left: definition.cadet,
+		right: definition.jace,
+	},
+	{
+		left: { title: `Cat`, color: `W`, subTitle: `2/2` },
+	},
+	{
+		left: { title: `Cat Soldier`, color: `W`, subTitle: `1/1, Vigilance` },
+	},
+	{
+		left: { title: `Centaur`, color: `G`, subTitle: `3/3` },
+	},
+	{
+		left: { title: `Centaur`, color: `G`, subTitle: `3/3, Enchantment Creature` },
+	},
+	{
+		left: {
+			title: `City's Blessing`,
+			subTitle: `Once you have ascended to the highest temple of Orazca, the power of the Immortal Sun is yours to wield forever.`,
+		},
+	},
+	{
+		left: {
+			title: `Cleric`,
+			color: `WB`,
+			subTitle: `1/1, (3)WBB, ↷, Sacrifice this creature: Return a card named Deathpact Angel from your graveyard to the battlefield.`,
+		},
+	},
+	{
+		left: { title: `Cleric`, color: `W`, subTitle: `2/1, Enchantment Creature` },
+	},
+	{
+		left: { title: `Clown Robot`, subTitle: `1/1` },
+	},
+	{
+		left: definition.clue,
+	},
+	{
+		left: { title: `Construct`, subTitle: `6/12, Trample` },
+	},
+	{
+		left: { title: `Construct`, subTitle: `1/1, Defender` },
+	},
+	{
+		left: { title: `Construct`, subTitle: `*/*` },
+	},
+	{
+		left: { title: `Construct`, subTitle: `0/0, This crreature gets +1/+1 for each artifact you control.` },
+	},
+	{
+		left: definition.copy,
+		right: { title: `Golem`, subTitle: `3/3` },
+	},
+	{
+		left: definition.copy,
+		right: definition.humanCitizen,
+	},
+	{
+		left: definition.copy,
+		right: { title: `Spirit`, color: `WR`, subTitle: `2/2` },
+	},
+	{
+		left: { title: `Crab`, color: `U`, subTitle: `0/3` },
+	},
+	{
+		left: { title: `Cult of Rakdos`, color: `BR` },
+	},
 ];

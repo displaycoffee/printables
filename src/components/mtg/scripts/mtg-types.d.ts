@@ -10,8 +10,12 @@ type LabelConfig = {
 	values: string[];
 };
 
+type LabelValue = {
+	limit?: number;
+	value: Label;
+};
+
 type Labels = {
-	className?: string;
 	type?: 'divider' | 'drawer';
 	values: Label[];
 };
@@ -56,6 +60,8 @@ export type TopLoaderConfigType = TopLoaderConfig;
 
 /* Export prop types */
 export type LabelsProps = Labels;
+
+export type LabelValueProps = LabelValue;
 
 export type TopLoadersProps = TopLoaders;
 

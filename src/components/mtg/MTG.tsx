@@ -5,7 +5,7 @@ import './styles/mtg.scss';
 import { Fragment } from 'react';
 
 /* Scripts */
-import type { LabelsProps, TopLoadersProps, TopLoadersRowProps } from './scripts/mtg-types';
+import type { LabelsProps, LabelValueProps, TopLoadersProps, TopLoadersRowProps } from './scripts/mtg-types';
 import { useAppContext } from '@/context/scripts/context-hooks';
 import { dividerLabels } from './scripts/dividers';
 import { drawerLabels } from './scripts/drawers';
@@ -18,7 +18,7 @@ import { Image } from '@/components/image/Image';
 
 export const Dividers = () => {
 	const { utils } = useAppContext();
-	const labels = utils.chunk(dividerLabels, 66);
+	const labels = utils.chunk(dividerLabels, 78);
 
 	return labels.map((loader, index) => {
 		return (
@@ -54,8 +54,7 @@ export const LabelsWrapper = (props: LabelsProps) => {
 				return (
 					<div className={`mtg-${type} mtg-${type}-${utils.handleize(valueHandle)} mtg-label column`} key={`${valueHandle}-${index}`}>
 						<div className="mtg-label-content row row-auto row-nowrap row-justify-content-center row-align-items-center">
-							<h6 className="mtg-label-title">{value.title}</h6>
-							{value.subTitle ? <span className="mtg-label-subtitle">{value.subTitle}</span> : null}
+							<LabelValue value={value} />
 						</div>
 					</div>
 				);
@@ -64,9 +63,24 @@ export const LabelsWrapper = (props: LabelsProps) => {
 	);
 };
 
+export const LabelValue = (props: LabelValueProps) => {
+	const { limit = 62, value } = props;
+	const { utils } = useAppContext();
+
+	return (
+		<>
+			<h6 className="mtg-label-title">
+				{value.title}
+				{value.color ? <span className="mtg-label-color"> ({value.color})</span> : null}
+			</h6>
+			{value.subTitle ? <div className="mtg-label-subtitle">{utils.truncate(value.subTitle, limit)}</div> : null}
+		</>
+	);
+};
+
 export const Tokens = () => {
 	const { utils } = useAppContext();
-	const tokens = utils.chunk(tokenLabels, 60);
+	const tokens = utils.chunk(tokenLabels, 51);
 
 	return tokens.map((token, index) => {
 		return (
@@ -75,6 +89,7 @@ export const Tokens = () => {
 					{token.map((value, tokenIndex) => {
 						const valueHandle = value.right ? `${value.left.title} ${value.right.title}` : value.left.title;
 						const columns = value.right ? [value.left, value.right] : [value.left];
+						const subTitleLimit = value.right ? 36 : 82;
 
 						return (
 							<div
@@ -85,11 +100,7 @@ export const Tokens = () => {
 									{columns.map((column, columnIndex) => (
 										<Fragment key={columnIndex}>
 											<div className={`mtg-token-column mtg-token-column-${columnIndex == 0 ? 'left' : 'right'}`}>
-												<h6 className="mtg-label-title">
-													{column.title}
-													{column.color ? <span className="mtg-label-color"> ({column.color})</span> : null}
-												</h6>
-												{column.subTitle ? <span className="mtg-label-subtitle">{column.subTitle}</span> : null}
+												<LabelValue limit={subTitleLimit} value={column} />
 											</div>
 											{value.right && columnIndex == 0 ? (
 												<div className="mtg-token-column mtg-token-column-separator"></div>
