@@ -13,7 +13,7 @@
 		.navigation-list {
 			&.navigation-list-horizontal {
 				@include mixins.flex-layout((align-items: center));
-				@include mixins.gap(theme.$spacing-x4);
+				gap: theme.$spacing-x4;
 			}
 			&.navigation-list-vertical {
 				.navigation-list-item {
