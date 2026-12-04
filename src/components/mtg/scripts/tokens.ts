@@ -20,7 +20,7 @@ export const tokenLabels: TokenType[] = [
 	},
 	{
 		left: definition.angel,
-		right: { title: `Demon`, color: `B`, subTitle: `5/5, Flying` },
+		right: definition.demon,
 	},
 	{
 		left: definition.angel,
@@ -115,7 +115,7 @@ export const tokenLabels: TokenType[] = [
 	},
 	{
 		left: definition.bird,
-		right: { title: `Elephant`, color: `G`, subTitle: `3/3` },
+		right: definition.elephant,
 	},
 	{
 		left: definition.bird,
@@ -134,10 +134,10 @@ export const tokenLabels: TokenType[] = [
 	},
 	{
 		left: { title: `Bird Soldier`, color: `W`, subTitle: `4/4, Flying` },
-		right: { title: `Axe`, subTitle: `Equipped creature gets +1/+0. Equip (2).` },
+		right: { title: `Axe`, subTitle: `Equipped creature gets +1/+0. Equip {2}.` },
 	},
 	{
-		left: { title: `Blood`, subTitle: `(1), ↷, Discard a card, Sacrifice this token: Draw a card.` },
+		left: { title: `Blood`, subTitle: `{1}, ↷, Discard a card, Sacrifice this token: Draw a card.` },
 		right: definition.clue,
 	},
 	{
@@ -180,7 +180,7 @@ export const tokenLabels: TokenType[] = [
 		left: {
 			title: `Cleric`,
 			color: `WB`,
-			subTitle: `1/1, (3)WBB, ↷, Sacrifice this creature: Return a card named Deathpact Angel from your graveyard to the battlefield.`,
+			subTitle: `1/1, {3}{W}{B}{B}, ↷, Sacrifice this creature: Return a card named Deathpact Angel from your graveyard to the battlefield.`,
 		},
 	},
 	{
@@ -221,5 +221,128 @@ export const tokenLabels: TokenType[] = [
 	},
 	{
 		left: { title: `Cult of Rakdos`, color: `BR` },
+	},
+	{
+		left: definition.demon,
+	},
+	{
+		left: { title: `Devil`, color: `R`, subTitle: `1/1, When this creature dies, it deals 1 damage to any target.` },
+	},
+	{
+		left: { title: `Double-Faced Card Placeholder`, subTitle: `You can use this card to represent a double-faced card.` },
+	},
+	{
+		left: definition.dragon2,
+	},
+	{
+		left: { title: `Dragon`, color: `R`, subTitle: `2/2, Flying, {R}: This creature gets +1/+0 until end of turn.` },
+	},
+	{
+		left: { title: `Dragon`, color: `Gold`, subTitle: `4/4, Flying` },
+	},
+	{
+		left: definition.dragon2,
+		right: definition.dragon3,
+	},
+	{
+		left: definition.dragon,
+		right: definition.treasure,
+	},
+	{
+		left: definition.dragon2,
+		right: definition.treasure,
+	},
+	{
+		left: definition.dragon3,
+		right: definition.treasure,
+	},
+	{
+		left: { title: `Drake`, color: `U`, subTitle: `2/2, Flying` },
+	},
+	{
+		left: { title: `Drone`, subTitle: `1/1, Flying, This token can block only creatures with flying.` },
+		right: { title: `Robot`, subTitle: `2/2` },
+	},
+	{
+		left: definition.dwarf,
+	},
+	{
+		left: definition.dwarf,
+		right: {
+			title: `Enduring Story`,
+			subTitle: `They buried Thorin deep beneath the Mountain, and Bard laid the Arkenstone upon his breast. "There let it lie till the Mountain falls!" he said. "May it bring good fortune to all his folk that dwell here after!"`,
+		},
+	},
+	{
+		left: { title: `Eldrazi Horror`, subTitle: `3/2` },
+	},
+	{
+		left: { title: `Eldrazi Scion`, subTitle: `1/1, Sacrifice this creature: Add {1}.` },
+	},
+	{
+		left: { title: `Eldrazi Spawn`, subTitle: `0/1, Sacrifice this creature: Add {1}.` },
+	},
+	{
+		left: { title: `Elemental`, color: `R`, subTitle: `7/1, Trample, Haste` },
+	},
+	{
+		left: { title: `Elemental`, color: `WG`, subTitle: `8/8, Vigilance` },
+	},
+	{
+		left: definition.elemental,
+	},
+	{
+		left: { title: `Elemental`, color: `U`, subTitle: `1/0` },
+	},
+	{
+		left: { title: `Elemental`, color: `R`, subTitle: `3/1, Enchantment Creature` },
+	},
+	{
+		left: { title: `Elemental`, color: `RG`, subTitle: `5/5` },
+	},
+	{
+		left: {
+			title: `Elemental`,
+			color: `WG`,
+			subTitle: `*/*, This creature's power and toughness are each equal to the number of creatures you control.`,
+		},
+	},
+	{
+		left: { title: `Elemental`, color: `G`, subTitle: `4/4` },
+	},
+	{
+		left: definition.elemental,
+		right: definition.elephant,
+	},
+	{
+		left: definition.elemental2,
+		right: { title: `Fractal`, color: `UG`, subTitle: `0/0` },
+	},
+	{
+		left: { title: `Elemental`, color: `G`, subTitle: `5/3` },
+		right: { title: `Golem`, subTitle: `9/9` },
+	},
+	{
+		left: {
+			title: `Elemental`,
+			color: `R`,
+			subTitle: `*/*, Trample, This token's power and toughness are each equal to the number of instant and sorcery cards in your graveyard plus the number of cards with flashback you own in exile.`,
+		},
+		right: { title: `Human`, color: `R`, subTitle: `1/1` },
+	},
+	{
+		left: definition.elemental,
+		right: { title: `Squirrel`, color: `G`, subTitle: `1/1` },
+	},
+	{
+		left: definition.elemental2,
+		right: definition.treasure,
+	},
+	{
+		left: definition.elephant,
+	},
+	{
+		left: { title: `Elephant`, color: `G`, subTitle: `5/5` },
+		right: definition.treasure,
 	},
 ];

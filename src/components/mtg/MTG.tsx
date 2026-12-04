@@ -71,7 +71,7 @@ export const LabelValue = (props: LabelValueProps) => {
 		<>
 			<h6 className="mtg-label-title">
 				{value.title}
-				{value.color ? <span className="mtg-label-color"> ({value.color})</span> : null}
+				{value.color ? <span className="mtg-label-color"> &#123;{value.color}&#125;</span> : null}
 			</h6>
 			{value.subTitle ? <div className="mtg-label-subtitle">{utils.truncate(value.subTitle, limit)}</div> : null}
 		</>
