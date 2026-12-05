@@ -1,6 +1,6 @@
 // Local Sass modules
-@use '@displaycoffee/styles/functions';
-@use '@displaycoffee/styles/mixins';
+@use 'pkg:@displaycoffee/burmecia/functions';
+@use 'pkg:@displaycoffee/burmecia/mixins';
 @use '_core/styles/_theme';
 
 //// NAVIGATION
@@ -13,7 +13,7 @@
 		.navigation-list {
 			&.navigation-list-horizontal {
 				@include mixins.flex-layout((align-items: center));
-				@include mixins.gap(theme.$spacing-x4);
+				gap: theme.$spacing-x4;
 			}
 			&.navigation-list-vertical {
 				.navigation-list-item {
