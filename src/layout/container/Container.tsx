@@ -5,7 +5,7 @@ import './styles/container.scss';
 import { Link, Outlet } from '@tanstack/react-router';
 
 /* Scripts */
-import { useBodyClass } from '@displaycoffee/scripts/hooks-tanstack';
+import { useBodyClass } from '@displaycoffee/burmecia/hooks';
 import { navigationHeader } from '@/components/navigation/scripts/navigation';
 
 /* Components */
